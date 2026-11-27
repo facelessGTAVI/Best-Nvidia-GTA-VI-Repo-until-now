@@ -1,0 +1,31 @@
+﻿cool_fox NVIDIA wave64 build, Windows x64
+=========================================
+
+Contents
+  victory-3d-rtx-pareto-residency.exe  VIctory runner (cargo build --release --locked -p victory)
+  Play-VIctory.cmd                     launcher: Series S, RTX residency settings, wave64 pairing on
+  LICENSE                              GPL-3.0
+  README.md                            what changed, measurements, known issues
+
+Run
+  Open PowerShell in this folder:
+    $env:VICTORY_GAME_DIR = 'D:\Games\MyDump'
+    .\Play-VIctory.cmd pareto-residency
+
+  You need your own dump of the title. This package contains no game files.
+  The first run translates shaders into %LOCALAPPDATA%\VIctory\cache-wave64.
+  Set VICTORY_WAVE64_PAIRED=0 to turn wave64 pairing off.
+
+Source
+  Built from the nvidia-wave64 branch of cool_fox (base f4b48ad).
+  The wave64 pairing is ported from Kelvaroq's native/patches/0052-wave64.patch
+  (https://github.com/stellarr-studio/kelvaroq, GPL-3.0-or-later).
+  This is not an official Kelvaroq build.
+  Under the GPL, the corresponding source must be available from the same
+  place as this binary: publish the branch with the release.
+
+Tests
+  cargo test --workspace --release --locked: all pass except two tests in
+  victory-gpu indirect.rs (host_list_budget_starts_empty_at_each_submission,
+  warp_batch_charges_every_execution), which fail the same way on unmodified
+  cool_fox f4b48ad.
